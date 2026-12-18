@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>De03 - Quan ly User (Flask + Docker + CI/CD)</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f3f4f6; margin: 0; padding: 32px 16px; color: #1f2937; }
+        .card { max-width: 720px; margin: 0 auto; background: #fff; padding: 28px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+        h1 { color: #1d4ed8; margin-top: 0; }
+        .badge { display: inline-block; background: #dbeafe; color: #1e40af; padding: 4px 10px; border-radius: 999px; font-size: 0.85rem; font-weight: bold; margin-bottom: 14px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+        th, td { padding: 10px 12px; border: 1px solid #e5e7eb; text-align: left; }
+        th { background: #1d4ed8; color: #fff; }
+        tr:nth-child(even) { background: #f9fafb; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <span class="badge">Database: {{ db_engine }}</span>
+        <h1>Danh sách User (bảng <code>user(id, name)</code>)</h1>
+        <p>Ứng dụng thực hành cuối kỳ Phát triển Phần mềm Mã nguồn mở — Repo <code>de03</code>.</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 90px;">ID</th>
+                    <th>Name</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for u in users %}
+                    <tr>
+                        <td>{{ u.id }}</td>
+                        <td>{{ u.name }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
