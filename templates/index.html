@@ -9,7 +9,10 @@
         .card { max-width: 720px; margin: 0 auto; background: #fff; padding: 28px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
         h1 { color: #1d4ed8; margin-top: 0; }
         .badge { display: inline-block; background: #dbeafe; color: #1e40af; padding: 4px 10px; border-radius: 999px; font-size: 0.85rem; font-weight: bold; margin-bottom: 14px; }
-        table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+        .add-form { display: flex; gap: 10px; margin: 18px 0; }
+        .add-form input { flex: 1; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.95rem; }
+        .add-form button { background: #1d4ed8; color: #fff; border: none; padding: 10px 18px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; }
         th, td { padding: 10px 12px; border: 1px solid #e5e7eb; text-align: left; }
         th { background: #1d4ed8; color: #fff; }
         tr:nth-child(even) { background: #f9fafb; }
@@ -20,6 +23,11 @@
         <span class="badge">Database: {{ db_engine }}</span>
         <h1>Danh sách User (bảng <code>user(id, name)</code>)</h1>
         <p>Ứng dụng thực hành cuối kỳ Phát triển Phần mềm Mã nguồn mở — Repo <code>de03</code>.</p>
+
+        <form class="add-form" method="POST" action="/add">
+            <input type="text" name="name" placeholder="Nhập tên user mới..." required>
+            <button type="submit">Thêm User</button>
+        </form>
 
         <table>
             <thead>

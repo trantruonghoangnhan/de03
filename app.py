@@ -1,7 +1,7 @@
 import os
 import sqlite3
 import pymysql
-from flask import Flask, jsonify, render_template
+from flask import Flask, jsonify, redirect, render_template, request, url_for
 
 app = Flask(__name__)
 
@@ -64,10 +64,33 @@ def fetch_users():
     return [dict(r) for r in rows], "SQLite"
 
 
+def insert_user(name):
+    if use_mysql():
+        conn = get_mysql_conn()
+        with conn:
+            with conn.cursor() as cur:
+                cur.execute("INSERT INTO `user` (name) VALUES (%s)", (name,))
+            conn.commit()
+        return
+    init_sqlite()
+    conn = sqlite3.connect(SQLITE_PATH)
+    conn.execute("INSERT INTO user (name) VALUES (?)", (name,))
+    conn.commit()
+    conn.close()
+
+
 @app.route("/")
 def index():
     users, db_engine = fetch_users()
     return render_template("index.html", users=users, db_engine=db_engine)
+
+
+@app.route("/add", methods=["POST"])
+def add_user():
+    name = request.form.get("name", "").strip()
+    if name:
+        insert_user(name)
+    return redirect(url_for("index"))
 
 
 @app.route("/health")
