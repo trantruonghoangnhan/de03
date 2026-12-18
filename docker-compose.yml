@@ -1,0 +1,53 @@
+name: de03_stack
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: de03-app:latest
+    container_name: de03_web
+    ports:
+      - "8083:5000"
+    environment:
+      PORT: 5000
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: de03_db
+      DB_USER: devuser
+      DB_PASS: devpass123
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - de03_net
+
+  mysql:
+    image: mysql:8.0
+    container_name: de03_mysql
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword123
+      MYSQL_DATABASE: de03_db
+      MYSQL_USER: devuser
+      MYSQL_PASSWORD: devpass123
+    ports:
+      - "3309:3306"
+    volumes:
+      - de03_mysql_data:/var/lib/mysql
+      - ./mysql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-prootpassword123"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - de03_net
+
+volumes:
+  de03_mysql_data:
+    name: de03_mysql_data
+
+networks:
+  de03_net:
+    driver: bridge
